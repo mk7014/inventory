@@ -28,24 +28,21 @@
                             Account Name <span class="text-red-400">*</span>
                         </label>
                         <input name="account_name" required placeholder="e.g. Main Store"
-                               class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm
-                                      text-slate-700 placeholder-slate-300 focus:border-[#287857] focus:outline-none">
+                               class="ppp-field">
                     </div>
                     <div>
                         <label class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                             Shop Name <span class="text-red-400">*</span>
                         </label>
                         <input name="shop_name" required placeholder="e.g. Smart IT Shop"
-                               class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm
-                                      text-slate-700 placeholder-slate-300 focus:border-[#287857] focus:outline-none">
+                               class="ppp-field">
                     </div>
                     <div>
                         <label class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                             Status
                         </label>
                         <select name="status"
-                                class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm
-                                       text-slate-700 focus:border-[#287857] focus:outline-none">
+                                class="ppp-field">
                             <option value="active">Active</option>
                             <option value="inactive">Inactive</option>
                         </select>
@@ -86,18 +83,15 @@
                                     @csrf @method('put')
                                     <td class="px-4 py-2.5">
                                         <input name="account_name" value="{{ $account->account_name }}"
-                                               class="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-sm
-                                                      text-slate-700 focus:border-[#287857] focus:outline-none">
+                                               class="ppp-field">
                                     </td>
                                     <td class="px-4 py-2.5">
                                         <input name="shop_name" value="{{ $account->shop_name }}"
-                                               class="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-sm
-                                                      text-slate-600 focus:border-[#287857] focus:outline-none">
+                                               class="ppp-field">
                                     </td>
                                     <td class="px-4 py-2.5">
                                         <select name="status"
-                                                class="rounded-lg border border-slate-200 px-2.5 py-2 text-sm
-                                                       text-slate-700 focus:border-[#287857] focus:outline-none">
+                                                class="ppp-field">
                                             <option value="active" @selected($account->status === 'active')>Active</option>
                                             <option value="inactive" @selected($account->status === 'inactive')>Inactive</option>
                                         </select>
