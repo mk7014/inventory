@@ -329,7 +329,9 @@
     </section>
 
     {{-- ── Slide-over drawer: New Sale ────────────────────────────── --}}
-    <div id="saleDrawer" class="fixed inset-0 z-40 hidden">
+    {{-- h-dvh is a hard cap: an explicit height wins over the over-constrained
+         top-0/bottom-0 pair, so the drawer can never grow past one screen. --}}
+    <div id="saleDrawer" class="fixed inset-0 z-40 hidden h-dvh">
         {{-- Backdrop --}}
         <div id="saleDrawerBackdrop"
              class="absolute inset-0 bg-slate-900/40 opacity-0 backdrop-blur-sm transition-opacity duration-300"></div>
@@ -497,7 +499,7 @@
 
     {{-- ── Status update modal ────────────────────────────────────── --}}
     @if($canUpdate)
-    <div id="statusModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="statusModal" class="fixed inset-0 z-50 hidden h-dvh items-center justify-center p-4">
         <div id="statusModalBackdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
         <div id="statusModalCard"
              class="relative w-full max-w-125 scale-95 overflow-hidden rounded-2xl bg-white opacity-0 shadow-2xl
@@ -584,6 +586,12 @@
         const drawer   = document.getElementById('saleDrawer');
         const backdrop = document.getElementById('saleDrawerBackdrop');
         const panel    = document.getElementById('saleDrawerPanel');
+
+        // Portal the overlay straight onto <body>. `position: fixed` resolves
+        // against the nearest transformed/filtered ancestor rather than the
+        // viewport, so an overlay left inside the page wrapper stretches to the
+        // full page height and its footer buttons fall below the fold.
+        document.body.appendChild(drawer);
 
         function openDrawer() {
             drawer.classList.remove('hidden');
@@ -689,6 +697,10 @@
         const statusModal   = document.getElementById('statusModal');
         const statusCard    = document.getElementById('statusModalCard');
         const statusForm    = document.getElementById('statusForm');
+
+        // Same viewport-anchoring reason as the sale drawer above.
+        document.body.appendChild(statusModal);
+        document.body.appendChild(statusForm);
         const statusSubmit  = document.getElementById('statusSubmitBtn');
         const statusSelect  = document.getElementById('statusSelect');
         const overrideWarning = document.getElementById('statusOverrideWarning');

@@ -203,9 +203,15 @@
 
 /* ── Page fade-in ────────────────────────────────────────────────── */
 
+/* The end keyframe must resolve to `transform: none`, not `translateY(0)`.
+   With `animation-fill-mode: both` the final keyframe sticks around forever,
+   and any non-none transform turns this wrapper into the containing block for
+   `position: fixed` descendants. That made every slide-over drawer / modal
+   inside the page slot size itself to the full page height instead of the
+   viewport, pushing footer buttons (e.g. Save Sale) below the fold. */
 @keyframes pageFade {
     from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
+    to   { opacity: 1; transform: none; }
 }
 
 .page-fade {
