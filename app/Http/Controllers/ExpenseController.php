@@ -27,7 +27,7 @@ class ExpenseController extends Controller
         $user = $request->user();
 
         $query = $this->scopedQuery($request);
-        $expenses = (clone $query)->with(['user', 'creator'])->latest('expense_date')->latest('id')->paginate(15)->withQueryString();
+        $expenses = (clone $query)->with(['user', 'creator', 'expenseRequest'])->latest('expense_date')->latest('id')->paginate(15)->withQueryString();
 
         return view('expenses.index', [
             'expenses'   => $expenses,

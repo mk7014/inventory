@@ -60,7 +60,7 @@
 
                 @php
                     $dashActive  = request()->routeIs('dashboard');
-                    $opsActive   = request()->routeIs('requisitions.*','direct-purchases.*','payments.*','sales.*','returns.*');
+                    $opsActive   = request()->routeIs('expense-requests.*','requisitions.*','direct-purchases.*','payments.*','sales.*','returns.*');
                     $invActive   = request()->routeIs('products.*','reports.*');
                     $adminActive = request()->routeIs('accounts.*','suppliers.*','warehouses.*','users.*','roles.*','balances.*','stock-adjustments.*');
                 @endphp
@@ -121,7 +121,7 @@
                     <span class="nav-label">Expenses</span>
                 </a>
 
-                @canany(['requisitions.view','direct_purchases.view','payments.view','sales.view','returns.view'])
+                @canany(['expense_requests.view','requisitions.view','direct_purchases.view','payments.view','sales.view','returns.view'])
                 {{-- ── Operations (accordion) ────────────────────── --}}
                 <div class="nav-group {{ $opsActive ? 'open' : '' }}">
                     <button class="nav-parent-btn">
@@ -142,6 +142,17 @@
                     </button>
                     <div class="nav-submenu">
                         <div class="pl-3 pt-1 pb-1 space-y-0.5">
+                            @can('expense_requests.view')
+                            <a href="{{ route('expense-requests.index') }}"
+                               class="nav-child {{ request()->routeIs('expense-requests.*') ? 'nav-child-active' : '' }}">
+                                <svg class="h-3.5 w-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24"
+                                     stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M9 14l2 2 4-4m3 8H6a2 2 0 01-2-2V6a2 2 0 012-2h8l4 4v10a2 2 0 01-2 2z"/>
+                                </svg>
+                                Expense Requests
+                            </a>
+                            @endcan
                             @can('requisitions.view')
                             <a href="{{ route('requisitions.index') }}"
                                class="nav-child {{ request()->routeIs('requisitions.*') ? 'nav-child-active' : '' }}">

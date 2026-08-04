@@ -32,10 +32,12 @@ class DashboardService
         'credit_payment' => 'Requisition Payment',
         'credit' => 'Manual Fund Allocation',
         'credit_expense_refund' => 'Expense Refund',
+        'credit_expense_advance' => 'Expense Advance',
         'credit_reversal' => 'Reversal (deleted record)',
         'debit_purchase' => 'Purchase via Requisition',
         'debit_direct_purchase' => 'Direct Purchase',
         'debit_expense' => 'Office & Other Expenses',
+        'debit_expense_advance_return' => 'Unused Advance Returned',
         'debit' => 'Other Debit',
         'debit_reversal' => 'Reversal (deleted record)',
     ];

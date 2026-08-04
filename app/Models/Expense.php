@@ -22,6 +22,7 @@ class Expense extends Model
 
     protected $fillable = [
         'user_id',
+        'expense_request_id',
         'category',
         'description',
         'amount',
@@ -46,6 +47,12 @@ class Expense extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /** Set when this expense settles an approved expense request (advance). */
+    public function expenseRequest(): BelongsTo
+    {
+        return $this->belongsTo(ExpenseRequest::class);
     }
 
     /** The balance ledger rows (debit on create, credit on refund) for this expense. */

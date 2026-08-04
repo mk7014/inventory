@@ -418,6 +418,7 @@
             ['payments',         'Payments received'],
             ['direct_purchases', 'Direct purchases'],
             ['expenses',         'Expenses'],
+            ['expense_requests', 'Expense requests (with their advances)'],
             ['ledger_rows',      'Wallet ledger entries'],
         ];
 

@@ -5,6 +5,8 @@
         'rejected' => 'bg-red-100 text-red-800',
         'hold' => 'bg-slate-200 text-slate-800',
         'completed' => 'bg-emerald-100 text-emerald-800',
+        // Expense request advance lifecycle
+        'settled' => 'bg-teal-100 text-teal-800',
         // Sales lifecycle
         'confirmed' => 'bg-sky-100 text-sky-800',
         'send_to_courier' => 'bg-violet-100 text-violet-800',

@@ -49,11 +49,21 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($credits as $tx)
-                        @php $payment = $tx->reference; @endphp
+                        @php
+                            $payment = $tx->reference;
+                            // An advance credit references the expense request itself.
+                            $advance = $payment instanceof \App\Models\ExpenseRequest ? $payment : null;
+                        @endphp
                         <tr class="tbl-row">
                             <td class="px-5 py-3 text-slate-500">{{ $tx->created_at->format('d M Y, h:i A') }}</td>
                             <td class="px-5 py-3">
-                                @if($payment?->requisition)
+                                @if($advance)
+                                    <a class="font-semibold text-[#287857] hover:underline underline-offset-2"
+                                       href="{{ route('expense-requests.show', $advance) }}">
+                                        {{ $advance->request_number }}
+                                    </a>
+                                    <span class="block text-[11px] text-slate-400">Expense advance</span>
+                                @elseif($payment?->requisition)
                                     <a class="font-semibold text-[#287857] hover:underline underline-offset-2"
                                        href="{{ route('requisitions.show', $payment->requisition) }}">
                                         {{ $payment->requisition->requisition_number }}

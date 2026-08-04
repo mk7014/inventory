@@ -7,6 +7,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DirectPurchaseApprovalController;
 use App\Http\Controllers\DirectPurchaseController;
 use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\ExpenseRequestController;
+use App\Http\Controllers\ExpenseRequestReviewController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -67,6 +69,24 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::middleware('permission:dashboard.view')->group(function () {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
         Route::get('/dashboard/details', [DashboardController::class, 'details'])->name('dashboard.details');
+    });
+
+    // ── Expense Requests (advance → approve → settle) ───────────────
+    // The employee asks for expense money, an approver releases it into their
+    // wallet, then each real expense is settled back against the advance.
+    Route::middleware('permission:expense_requests.create')->group(function () {
+        Route::get('/expense-requests/create', [ExpenseRequestController::class, 'create'])->name('expense-requests.create');
+        Route::post('/expense-requests', [ExpenseRequestController::class, 'store'])->name('expense-requests.store');
+    });
+    Route::middleware('permission:expense_requests.approve')
+        ->post('/expense-requests/{expenseRequest}/review', ExpenseRequestReviewController::class)->name('expense-requests.review');
+    Route::middleware('permission:expense_requests.view')->group(function () {
+        Route::get('/expense-requests', [ExpenseRequestController::class, 'index'])->name('expense-requests.index');
+        Route::get('/expense-requests/{expenseRequest}', [ExpenseRequestController::class, 'show'])->name('expense-requests.show');
+        // Settlement is owner-or-approver, enforced in the controller/form request.
+        Route::post('/expense-requests/{expenseRequest}/settle', [ExpenseRequestController::class, 'settle'])->name('expense-requests.settle');
+        Route::post('/expense-requests/{expenseRequest}/return', [ExpenseRequestController::class, 'returnUnused'])->name('expense-requests.return');
+        Route::post('/expense-requests/{expenseRequest}/close', [ExpenseRequestController::class, 'close'])->name('expense-requests.close');
     });
 
     // ── Requisitions ────────────────────────────────────────────────

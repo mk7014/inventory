@@ -8,6 +8,7 @@ use App\Models\DarazAccount;
 use App\Models\DirectPurchase;
 use App\Models\DirectPurchaseItem;
 use App\Models\Expense;
+use App\Models\ExpenseRequest;
 use App\Models\Payment;
 use App\Models\Product;
 use App\Models\ProductReturn;
@@ -239,6 +240,7 @@ class DeletionService
             'payments' => Payment::where('paid_to', $user->id)->count(),
             'direct_purchases' => DirectPurchase::where('employee_id', $user->id)->count(),
             'expenses' => Expense::where('user_id', $user->id)->count(),
+            'expense_requests' => ExpenseRequest::where('employee_id', $user->id)->count(),
             'ledger_rows' => BalanceTransaction::where('user_id', $user->id)->count(),
             'balance' => (float) $user->balance,
         ];

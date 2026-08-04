@@ -103,17 +103,17 @@
                 </form>
             </div>
 
-            {{-- Request funds (reuses the requisition → approve → pay flow) --}}
-            @can('requisitions.create')
+            {{-- Request funds — the expense advance flow (request → approve → settle) --}}
+            @can('expense_requests.create')
             <div class="rounded-2xl border border-sky-100 bg-sky-50/60 p-5">
                 <p class="text-[12px] font-bold text-sky-800">Running low on balance?</p>
-                <p class="mt-1 text-[11px] text-sky-700/80">Raise a requisition for expense money — an admin will approve and pay it into your balance.</p>
-                <a href="{{ route('requisitions.create') }}"
+                <p class="mt-1 text-[11px] text-sky-700/80">Raise an expense request — once approved the money lands in your balance, and you settle it here as you spend.</p>
+                <a href="{{ route('expense-requests.create') }}"
                    class="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-[12px] font-semibold text-white transition hover:bg-sky-700">
                     <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                     </svg>
-                    Request Funds
+                    Request Expense Money
                 </a>
             </div>
             @endcan
@@ -186,6 +186,12 @@
                                     <td class="px-5 py-3 text-slate-700">
                                         {{ $expense->description }}
                                         @if($expense->note)<span class="block text-[11px] text-slate-400">{{ $expense->note }}</span>@endif
+                                        @if($expense->expenseRequest)
+                                            <a href="{{ route('expense-requests.show', $expense->expenseRequest) }}"
+                                               class="mt-1 inline-flex items-center rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-semibold text-sky-700 hover:bg-sky-100">
+                                                Settles {{ $expense->expenseRequest->request_number }}
+                                            </a>
+                                        @endif
                                     </td>
                                     <td class="px-5 py-3 text-right font-semibold text-rose-600">− ৳ {{ number_format($expense->amount, 2) }}</td>
                                     <td class="px-5 py-3 text-right">

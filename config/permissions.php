@@ -39,6 +39,12 @@ return [
             'actions' => ['view'],
             'menu'    => ['route' => 'dashboard', 'label' => 'Dashboard'],
         ],
+        'expense_requests' => [
+            'label'   => 'Expense Requests',
+            'group'   => 'Operations',
+            'actions' => ['view', 'create', 'approve'],
+            'menu'    => ['route' => 'expense-requests.index', 'label' => 'Expense Requests', 'parent' => 'Operations'],
+        ],
         'requisitions' => [
             'label'   => 'Requisitions',
             'group'   => 'Operations',

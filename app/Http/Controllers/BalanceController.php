@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BalanceTransaction;
+use App\Models\ExpenseRequest;
 use App\Models\Payment;
 use App\Models\Requisition;
 use App\Models\RequisitionItem;
@@ -63,6 +64,7 @@ class BalanceController extends Controller
                 'creator',
                 'reference' => fn (MorphTo $morphTo) => $morphTo->morphWith([
                     Payment::class => ['requisition'],
+                    ExpenseRequest::class => [],
                 ]),
             ])
             ->latest()
